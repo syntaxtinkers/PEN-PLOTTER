@@ -1,13 +1,14 @@
-# Kurvengefahr
+# Plotter Studio
 
 *"Achtung, die Kurve!"*
 
-A browser-based CAM tool for pen plotters. Compose on a virtual bed - handwriting, text, vector
-shapes, imported SVG and DXF, traced photos, generative patterns, STL wireframes - preview the
-exact toolpath, and plot it: download G-code, or drive an AxiDraw or GRBL plotter live over USB.
-Everything runs client-side; nothing is uploaded.
+A browser-based editor and CAM workspace for pen plotters. Arrange handwriting, text, vector
+shapes, SVG/DXF drawings, PDF pages, traced images, generative patterns and STL wireframes on a
+virtual machine bed. Preview the optimized toolpath, export G-code, or drive supported AxiDraw and
+GRBL plotters live over USB. Artwork and machine jobs are processed in the browser; PDF files are
+not uploaded.
 
-**[Live app](https://kurvengefahr.org)** - installable PWA, works offline.
+**Plotter Studio** is an installable progressive web app. The editor and its core tools are available offline after installation; the first PDF import downloads the version-pinned PDF.js runtime.
 [Machine profiles](docs/machines.md) cover Prusa printers with a pen attachment (or any G-code
 machine), AxiDraw-style EBB plotters, and GRBL machines, with presets for popular models.
 
@@ -35,6 +36,10 @@ machine), AxiDraw-style EBB plotters, and GRBL machines, with presets for popula
   [tutorial](docs/logo-tutorial.md) and a [full language reference](docs/logo-reference.md).
 - **SVG and DXF import** - files become native, editable paths at real-world size, colors mapped to
   pens; occluded fill regions are clipped away so they don't plot.
+- **PDF import** - select a page, preview its bed-fitted size, then rasterize it locally into the
+  image-tracing workflow. Use centerline for technical linework or any of the other tracing methods.
+- **Starter templates** - insert editable pen-calibration, registration, engineering-grid and
+  technical-drawing sheets for the active machine bed.
 - **Raster tracing** - restyle a photo as strokes: outlines, centerlines, topographic levels,
   hatching, scanlines, a single TSP tour, flow fields, or spirals, with live preview.
 - **3D models** - import an STL, orbit it in an interactive preview, and it renders as a
@@ -56,7 +61,7 @@ machine), AxiDraw-style EBB plotters, and GRBL machines, with presets for popula
   upload; the key rides in the link itself and never reaches the server. Self-hosters can run
   their own [share service](share-api/) or simply build without one.
 
-The [docs](docs/) are the full manual: [the editor](docs/editor.md),
+The [docs](docs/) include the [quick start](docs/quick-start.md), [PDF import guide](docs/pdf-import.md), [third-party runtime notices](docs/third-party.md), and full manual: [the editor](docs/editor.md),
 [every element type](docs/elements.md), [effects](docs/effects.md),
 [plotting and export](docs/plotting.md), [sharing](docs/sharing.md),
 [machine profiles](docs/machines.md), the Logo [tutorial](docs/logo-tutorial.md) and
@@ -100,4 +105,4 @@ workflow run.
 ## Contributing and license
 
 Bug reports and feature requests are the most valued contribution; code is welcome too - see
-[CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the [GNU GPL v2.0](LICENSE) (GPL-2.0-only).
+[CONTRIBUTING.md](CONTRIBUTING.md). This fork is based on [Kurvengefahr](https://github.com/tibordp/kurvengefahr) and retains its GPL-2.0-only license and upstream notices. PDF.js is a separate, unmodified Apache-2.0 runtime component; see [third-party notices](docs/third-party.md).
