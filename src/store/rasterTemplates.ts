@@ -24,12 +24,16 @@ export function listRasterTemplates(): RasterSettingsTemplate[] {
 }
 
 export function saveRasterTemplate(name: string, params: RasterParams): RasterSettingsTemplate[] {
-  const { imageId: _imageId, naturalWidth: _naturalWidth, naturalHeight: _naturalHeight,
-    targetWidthMm: _targetWidthMm, targetHeightMm: _targetHeightMm, ...settings } = structuredClone(params)
+  const settings = { ...structuredClone(params) } as Partial<RasterParams>
+  delete settings.imageId
+  delete settings.naturalWidth
+  delete settings.naturalHeight
+  delete settings.targetWidthMm
+  delete settings.targetHeightMm
   const next = [...listRasterTemplates(), {
     id: crypto.randomUUID(),
     name: name.trim(),
-    settings,
+    settings: settings as RasterTemplateSettings,
   }]
   try {
     localStorage.setItem(KEY, JSON.stringify(next))
