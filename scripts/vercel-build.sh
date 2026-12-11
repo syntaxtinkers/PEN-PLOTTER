@@ -21,3 +21,4 @@ fi
 
 wasm-pack --version
 npm run build
+npm test
