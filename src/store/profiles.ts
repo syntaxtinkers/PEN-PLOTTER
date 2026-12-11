@@ -130,6 +130,7 @@ export const EASYDRAW_V3_A3: GrblProfile = {
   preamble: 'G21\nG90',
   postamble: 'M3 S75\nG4 P0.5',
   pause: 'M0 ; {message}',
+  units: 'mm',
 }
 
 /** A GRBL-family variant: same servo/feed defaults, different work area. */
