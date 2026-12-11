@@ -36,5 +36,5 @@ install the Rust stable toolchain, the `wasm32-unknown-unknown` target and `wasm
 `npm ci` followed by `npm run build`.
 
 The Vercel project uses `scripts/vercel-build.sh` to bootstrap Rust and wasm-pack in its Node build
-image before running the same package build. The GitHub Actions CI workflow also installs these
+image, runs the production build, then runs the Vitest suite. The GitHub Actions CI workflow also installs these
 tools explicitly. The first Vercel preview is a separate project from the upstream Kurvengefahr site.
