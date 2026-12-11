@@ -23,7 +23,7 @@ export function pickJsonFile(): Promise<unknown | null> {
     input.accept = 'application/json,.json'
     input.style.display = 'none'
     // `cancel` fires on modern browsers when the dialog is dismissed; fall back to resolving null.
-    input.addEventListener('cancel', () => resolve(null))
+    input.addEventListener('cancel', () => { input.remove(); resolve(null) })
     input.addEventListener('change', async () => {
       const file = input.files?.[0]
       input.remove()
@@ -59,7 +59,7 @@ export function pickFile(accept: string): Promise<File | null> {
     input.type = 'file'
     input.accept = accept
     input.style.display = 'none'
-    input.addEventListener('cancel', () => resolve(null))
+    input.addEventListener('cancel', () => { input.remove(); resolve(null) })
     input.addEventListener('change', () => {
       const file = input.files?.[0] ?? null
       input.remove()
