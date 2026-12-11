@@ -5,7 +5,7 @@ import { useDoc } from '../store/document'
 import { importImage } from '../store/images'
 import { defaultRasterParams } from '../elements/raster'
 
-const PDFJS_VERSION = '4.10.38'
+const PDFJS_VERSION = '6.5.438'
 const PDFJS_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/`
 const MAX_RENDER_PIXELS = 4_000_000
 const MAX_RENDER_EDGE = 4096
@@ -17,7 +17,7 @@ interface PdfViewport {
 }
 interface PdfPage {
   getViewport: (options: { scale: number }) => PdfViewport
-  render: (options: { canvasContext: CanvasRenderingContext2D; viewport: PdfViewport }) => { promise: Promise<void> }
+  render: (options: { canvas: HTMLCanvasElement; viewport: PdfViewport }) => { promise: Promise<void> }
 }
 export interface PdfDocument {
   numPages: number
@@ -99,7 +99,7 @@ export async function renderPdfPage(
 
   context.fillStyle = '#ffffff'
   context.fillRect(0, 0, canvas.width, canvas.height)
-  await page.render({ canvasContext: context, viewport }).promise
+  await page.render({ canvas, viewport }).promise
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((result) => result ? resolve(result) : reject(new Error('Could not encode the rendered PDF page.')), 'image/png')
   })
