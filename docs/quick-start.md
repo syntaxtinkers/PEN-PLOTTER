@@ -27,3 +27,14 @@ The included EasyDraw preset uses the requested commands: pen up **M3 S75**, pen
 ## Import and export notes
 
 PDF import is currently raster-based rather than vector extraction. SVG and DXF are the preferred formats for crisp technical linework. Export supports SVG, vector PDF and PNG; G-code output uses the active machine profile.
+
+
+## Building and deploying this fork
+
+The Rust geometry engine is compiled to WebAssembly during the normal build. On a local machine,
+install the Rust stable toolchain, the `wasm32-unknown-unknown` target and `wasm-pack`, then run
+`npm ci` followed by `npm run build`.
+
+The Vercel project uses `scripts/vercel-build.sh` to bootstrap Rust and wasm-pack in its Node build
+image before running the same package build. The GitHub Actions CI workflow also installs these
+tools explicitly. The first Vercel preview is a separate project from the upstream Kurvengefahr site.
