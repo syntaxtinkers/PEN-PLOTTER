@@ -18,6 +18,7 @@ const isSvg = (f: File) => f.type === 'image/svg+xml' || /\.svg$/i.test(f.name)
 const isPdf = (f: File) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name)
 const isDxf = (f: File) => /\.dxf$/i.test(f.name)
 const isStl = (f: File) => f.type === 'model/stl' || /\.stl$/i.test(f.name)
+const isRaster = (f: File) => f.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp|tiff?|avif)$/i.test(f.name)
 
 /** Route a picked content file to the right importer: SVG → the SVG import dialog, anything else →
  *  a raster image element. (So dropping an SVG on the image button silently does the right thing.) */
@@ -42,7 +43,7 @@ export async function importFile(file: File): Promise<void> {
       await addModelElement(file)
       return
     }
-    if (file.type.startsWith('image/')) {
+    if (isRaster(file)) {
       await addImageElement(file)
       return
     }
