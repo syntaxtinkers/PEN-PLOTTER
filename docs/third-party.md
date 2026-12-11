@@ -2,7 +2,7 @@
 
 ## PDF.js
 
-PDF import uses Mozilla's PDF.js browser distribution, package pdfjs-dist@4.10.38, loaded on demand from jsDelivr. PDF.js is licensed under Apache License 2.0. The application does not bundle or modify PDF.js.
+PDF import uses Mozilla's PDF.js browser distribution, package pdfjs-dist@6.5.438, loaded on demand from jsDelivr. PDF.js is licensed under Apache License 2.0. The application does not bundle or modify PDF.js.
 
 - Project: https://github.com/mozilla/pdf.js
 - License: https://github.com/mozilla/pdf.js/blob/master/LICENSE
