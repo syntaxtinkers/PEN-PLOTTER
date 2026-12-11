@@ -20,6 +20,8 @@ import { useViewport, useCursor } from '../store/viewport'
 import { clampViewport, fitScale, MIN_SCALE, MAX_SCALE } from './viewport'
 import { drawableRegion } from '../core/pipeline/clip'
 import { ElementNode } from './ElementNode'
+import { importFile } from './importImage'
+import { toast } from '../store/toast'
 import { ContainerNode } from './ContainerNode'
 import { CanvasContextMenu, type CanvasMenuState } from './CanvasContextMenu'
 import { PreviewLayer } from './PreviewLayer'
@@ -100,6 +102,7 @@ export function Canvas() {
   const [spaceHeld, setSpaceHeld] = useState(false)
   const [shiftHeld, setShiftHeld] = useState(false)
   const [hoverElement, setHoverElement] = useState(false)
+  const [dragOver, setDragOver] = useState(false)
   const [marquee, setMarquee] = useState<{ a: Pt; b: Pt } | null>(null)
   const marqueeStart = useRef<Pt | null>(null)
   const [menu, setMenu] = useState<CanvasMenuState | null>(null)
@@ -620,12 +623,45 @@ export function Canvas() {
   return (
     <div
       ref={hostRef}
+      onDragEnter={(event) => {
+        event.preventDefault()
+        if (event.dataTransfer.types.includes('Files')) setDragOver(true)
+      }}
+      onDragOver={(event) => {
+        event.preventDefault()
+        event.dataTransfer.dropEffect = 'copy'
+      }}
+      onDragLeave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragOver(false)
+      }}
+      onDrop={(event) => {
+        event.preventDefault()
+        setDragOver(false)
+        const files = Array.from(event.dataTransfer.files)
+        const file = files.find((candidate) =>
+          candidate.type.startsWith('image/') ||
+          /\.(pdf|svg|dxf|stl)$/i.test(candidate.name),
+        )
+        if (!file) {
+          toast.error('Drop an image, PDF, SVG, DXF, or STL file.')
+          return
+        }
+        void importFile(file).catch((cause) => {
+          toast.error(cause instanceof Error ? cause.message : 'Could not import that file.')
+        })
+        if (files.length > 1) toast.info('One file imported. Drop additional files one at a time.')
+      }}
       className="relative min-h-0 flex-1 overflow-hidden bg-canvas"
       // Base cursor (Konva overrides this on its own resize/rotate anchors). Space → pan grab;
       // over a draggable element → move; otherwise crosshair for placement.
       // touch-action: none so the browser yields all touch gestures to us (draw + pinch zoom/pan).
       style={{ cursor: spaceHeld ? 'grab' : hoverElement ? 'move' : 'crosshair', touchAction: 'none' }}
     >
+      {dragOver && (
+        <div className="pointer-events-none absolute inset-3 z-30 flex items-center justify-center rounded-xl border-2 border-dashed border-accent bg-accent/10 text-sm font-semibold text-accent">
+          Drop image or PDF to add it to the canvas
+        </div>
+      )}
       {size.w > 0 && size.h > 0 && (
       <Stage
         width={size.w}
