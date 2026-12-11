@@ -88,6 +88,7 @@ export function Toolbar() {
   const canRedo = useHistory((s) => s.future.length > 0)
   const device = useDoc((s) => s.profile.device)
   const machineKind = useDoc((s) => s.profile.kind)
+  const machineBaudRate = useDoc((s) => s.profile.kind === 'grbl' ? s.profile.baudRate : 115200)
   // The PrusaLink-bound printer, when that's what the profile plots to (narrows the binding union).
   const printer = device?.transport === 'prusalink' ? device : undefined
   const profileInvalid = useDoc((s) => validateProfile(s.profile).length > 0)
@@ -117,7 +118,7 @@ export function Toolbar() {
     }
     if (machineKind === 'axidraw' || machineKind === 'grbl') void probeSerial()
     else if (serial.connected && usePlotSession.getState().phase === 'idle') void serial.disconnect()
-  }, [machineKind])
+  }, [machineKind, machineBaudRate])
   const boundId = printer?.printerId ?? null
   const printerConnected = isPrinterConnected(boundId, bridgeAvail, bridgePrinters)
   const sessionActive = usePlotSession((s) => s.phase !== 'idle')
