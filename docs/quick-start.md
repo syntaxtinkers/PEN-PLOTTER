@@ -4,11 +4,9 @@ Plotter Studio is a browser-based CAM/editor for pen plotters. Geometry editing,
 
 ## First setup — EasyDraw V3 MakerQ A3
 
-1. Open **Machine settings** in the Inspector.
-2. Select **EasyDraw V3 MakerQ · A3** from the machine profile picker.
-3. Confirm the profile shows a 350 × 230 mm bed, bottom-left origin and 115200 baud.
-4. Connect the plotter by USB from a Chromium-based browser on a secure context (HTTPS or localhost). Choose **Connect** and select the board's serial port.
-5. Use the pen test controls before plotting on valuable paper. Servo pulse scaling can vary between GRBL builds, so confirm that S75 safely raises the pen and S0 lowers it on your actual controller.
+New documents start with the **EasyDraw V3 MakerQ · A3** profile selected. Open **Machine settings** in the Inspector and confirm it shows a 350 × 230 mm bed, bottom-left origin and 115200 baud. Connect the plotter by USB from a Chromium-based browser on a secure context (HTTPS or localhost). Choose **Connect** and select the board's serial port.
+
+Use the pen test controls before plotting on valuable paper. Servo pulse scaling can vary between GRBL builds, so confirm that S75 safely raises the pen and S0 lowers it on your actual controller.
 
 The included EasyDraw preset uses the requested commands: pen up **M3 S75**, pen down **M3 S0**, and a 0.5-second settle dwell. Both draw and travel feed defaults are 1800 mm/min. Homing is disabled; the job's work zero is established at the operator's current machine position. Verify the machine origin and travel direction before running a full sheet.
 
