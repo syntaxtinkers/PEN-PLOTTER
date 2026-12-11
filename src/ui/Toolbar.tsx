@@ -191,7 +191,7 @@ export function Toolbar() {
       <div className="hidden items-center gap-2 sm:flex">
         <LogoMark className="text-accent" />
         <span className="hidden text-[15px] font-semibold tracking-tight lg:inline">
-          Kurvengefahr
+          Plotter Studio
         </span>
       </div>
 
