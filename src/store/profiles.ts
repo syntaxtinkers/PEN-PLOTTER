@@ -127,8 +127,8 @@ export const EASYDRAW_V3_A3: GrblProfile = {
   pen: { mode: 'servo', upS: 75, downS: 0, raiseMs: 500, lowerMs: 500 },
   homing: false,
   pens: DEFAULT_PENS,
-  preamble: 'G21\\nG90',
-  postamble: 'M3 S75\\nG4 P0.5',
+  preamble: 'G21\nG90',
+  postamble: 'M3 S75\nG4 P0.5',
   pause: 'M0 ; {message}',
 }
 
