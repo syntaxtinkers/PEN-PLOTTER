@@ -54,8 +54,8 @@ export function ToolSidebar() {
 
       <button
         onClick={() => void importContentFile()}
-        title="Import file (image, SVG, DXF, or STL)"
-        aria-label="Import file (image, SVG, DXF, or STL)"
+        title="Import image, PDF, SVG, DXF, or STL"
+        aria-label="Import image, PDF, SVG, DXF, or STL"
         className={cx(buttonClass, 'text-muted hover:bg-bg hover:text-text')}
       >
         <ImageIcon size={17} />
