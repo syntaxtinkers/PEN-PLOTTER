@@ -320,13 +320,13 @@ export function RasterInspector({ id, params }: { id: string; params: RasterPara
       toast.error(cause instanceof Error ? cause.message : 'Could not save this template.')
     }
   }
+  // Every edit re-traces live (debounced, off-thread), so there's no manual Regenerate — just patch.
+  const up = (patch: Partial<RasterParams>) => setParams(id, { ...params, ...patch })
   const applyTemplate = (templateId: string) => {
     setSelectedTemplate(templateId)
     const template = templates.find((item) => item.id === templateId)
     if (template) up(template.settings)
   }
-  // Every edit re-traces live (debounced, off-thread), so there's no manual Regenerate — just patch.
-  const up = (patch: Partial<RasterParams>) => setParams(id, { ...params, ...patch })
   const m = params.method
   const seeded = SEEDED_METHODS.has(m)
   const pressureOn = useDoc((s) => pressureEnabled(s.profile))
