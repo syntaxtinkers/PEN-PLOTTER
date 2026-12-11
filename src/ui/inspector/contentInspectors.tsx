@@ -1,9 +1,12 @@
 // Per-type inspectors for the content elements: handwriting / text / generative / raster / logo.
+import { useState } from 'react'
 import { Code, Copy, Dices, Hammer } from 'lucide-react'
 import { useDoc } from '../../store/document'
 import { useUI } from '../../store/ui'
 import { useLogoTools } from '../../store/logoTools'
 import { promptDialog } from '../../store/dialogs'
+import { toast } from '../../store/toast'
+import { listRasterTemplates, saveRasterTemplate } from '../../store/rasterTemplates'
 import { useGeneration, regenerate, needsManualRegen } from '../../core/generation'
 import { substitution_note } from '../../core/wasm'
 import { pressureEnabled } from '../../core/types'
@@ -303,6 +306,25 @@ const METHOD_LABELS: Record<RasterMethod, string> = {
 export function RasterInspector({ id, params }: { id: string; params: RasterParams }) {
   const setParams = useDoc((s) => s.setParams)
   const duplicateSelectedInPlace = useDoc((s) => s.duplicateSelectedInPlace)
+  const [templates, setTemplates] = useState(() => listRasterTemplates())
+  const [selectedTemplate, setSelectedTemplate] = useState('')
+  const saveTemplate = async () => {
+    const name = await promptDialog({ title: 'Save image setup as template', initial: `${params.method} setup`, confirmLabel: 'Save template' })
+    if (!name?.trim()) return
+    try {
+      const next = saveRasterTemplate(name, params)
+      setTemplates(next)
+      setSelectedTemplate(next[next.length - 1]?.id ?? '')
+      toast.success('Image setup saved as a reusable template.')
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : 'Could not save this template.')
+    }
+  }
+  const applyTemplate = (templateId: string) => {
+    setSelectedTemplate(templateId)
+    const template = templates.find((item) => item.id === templateId)
+    if (template) up(template.settings)
+  }
   // Every edit re-traces live (debounced, off-thread), so there's no manual Regenerate — just patch.
   const up = (patch: Partial<RasterParams>) => setParams(id, { ...params, ...patch })
   const m = params.method
@@ -316,6 +338,17 @@ export function RasterInspector({ id, params }: { id: string; params: RasterPara
         <Copy size={15} /> Duplicate aligned layer
       </Button>
       <GenerationNote id={id} />
+      <div className="mb-3 rounded-md border border-border p-2">
+        <Field label="Saved image setups">
+          <select className={controlClass} value={selectedTemplate} onChange={(event) => applyTemplate(event.target.value)}>
+            <option value="">Choose a saved setup…</option>
+            {templates.map((template) => <option key={template.id} value={template.id}>{template.name}</option>)}
+          </select>
+        </Field>
+        <Button className="mt-2 w-full" variant="ghost" onClick={() => void saveTemplate()}>
+          Save current settings as template
+        </Button>
+      </div>
       {!params.imageId && (
         <Banner variant="warn">⚠ Image data missing — re-import this image.</Banner>
       )}
