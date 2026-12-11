@@ -5,6 +5,7 @@ import { Inspector } from './ui/inspector'
 import { HelpDialog } from './ui/HelpDialog'
 import { SvgImportDialog } from './ui/SvgImportDialog'
 import { DxfImportDialog } from './ui/DxfImportDialog'
+import { PdfImportDialog } from './ui/PdfImportDialog'
 import { ExportDialog } from './ui/ExportDialog'
 import { ShareDialog } from './ui/ShareDialog'
 import { CommandPalette } from './ui/CommandPalette'
@@ -132,6 +133,7 @@ export function App() {
       <HelpDialog />
       <SvgImportDialog />
       <DxfImportDialog />
+      <PdfImportDialog />
       <ExportDialog />
       <ShareDialog />
       <CommandPalette />
