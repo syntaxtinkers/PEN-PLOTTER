@@ -14,7 +14,7 @@ import '../elements/model' // side-effect: registers the 3D model type before pe
 import '../elements/logo' // side-effect: registers the Logo program element before persistence boot
 import '../elements/clip' // side-effect: registers the clip container element before persistence boot
 import '../elements/group' // side-effect: registers the group container element before persistence boot
-import { PRUSA_MK4, findBuiltinProfile } from './profiles'
+import { EASYDRAW_V3_A3, findBuiltinProfile } from './profiles'
 import { writeDefaultProfile } from './persistence/storage'
 import { useLibrary } from './library'
 import {
@@ -401,7 +401,7 @@ interface DocStore {
 
 export const useDoc = create<DocStore>((set, get) => ({
   elements: [],
-  profile: PRUSA_MK4,
+  profile: EASYDRAW_V3_A3,
   selectedIds: [],
   transformPathId: null,
   fiducial: null,
