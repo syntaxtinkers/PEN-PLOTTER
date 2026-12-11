@@ -79,3 +79,24 @@ lines and follows along.
 - **Connection.** Streaming uses Web Serial at the profile's baud rate (default 115200). GRBL
   boards have no fixed USB identity, so the port picker shows every serial device - the app
   verifies it's talking to GRBL by its welcome banner.
+
+
+### EasyDraw V3 MakerQ · A3 preset
+
+This fork adds a ready-to-use profile for the EasyDraw V3 MakerQ A3 plotter:
+
+| Setting | Default |
+| --- | ---: |
+| Work area | 350 × 230 mm |
+| Origin | Bottom-left |
+| Baud rate | 115200 |
+| Draw / travel feed | 1800 mm/min |
+| Pen up | `M3 S75` |
+| Pen down | `M3 S0` |
+| Servo settle dwell | `G4 P0.5` |
+| Homing | Disabled |
+
+New documents in this fork start with this profile. The initial pen-up is emitted before the first
+XY motion, and the shutdown macro raises the pen. The preset cannot confirm the real physical scale,
+axis direction, servo timing or travel limits of a particular machine: verify those with a pen-test
+and a small test plot before committing a full sheet.
