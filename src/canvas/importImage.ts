@@ -12,14 +12,21 @@ import { defaultModelParams } from '../elements/model'
 import { pickFile } from '../output/download'
 import { useSvgImport } from '../store/svgImport'
 import { useDxfImport } from '../store/dxfImport'
+import { usePdfImport } from '../store/pdfImport'
 
 const isSvg = (f: File) => f.type === 'image/svg+xml' || /\.svg$/i.test(f.name)
+const isPdf = (f: File) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name)
 const isDxf = (f: File) => /\.dxf$/i.test(f.name)
 const isStl = (f: File) => f.type === 'model/stl' || /\.stl$/i.test(f.name)
 
 /** Route a picked content file to the right importer: SVG → the SVG import dialog, anything else →
  *  a raster image element. (So dropping an SVG on the image button silently does the right thing.) */
 export async function importFile(file: File): Promise<void> {
+  if (isPdf(file)) {
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    usePdfImport.getState().open({ bytes, name: file.name })
+    return
+  }
   if (isSvg(file)) {
     const bytes = new Uint8Array(await file.arrayBuffer())
     useSvgImport.getState().open({ bytes, name: file.name })
@@ -39,7 +46,7 @@ export async function importFile(file: File): Promise<void> {
 
 /** Menu "Import…": pick any supported content file (vector, raster, or 3D model) and route it. */
 export async function importContentFile(): Promise<void> {
-  const file = await pickFile('image/svg+xml,.svg,.dxf,.stl,image/*')
+  const file = await pickFile('application/pdf,.pdf,image/svg+xml,.svg,.dxf,.stl,image/*')
   if (file) await importFile(file)
 }
 
