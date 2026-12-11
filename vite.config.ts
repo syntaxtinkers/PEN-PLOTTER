@@ -44,7 +44,7 @@ export default defineConfig({
             // and worker so subsequent page imports can work without a second network fetch.
             urlPattern: ({ url }) =>
               url.origin === 'https://cdn.jsdelivr.net' &&
-              url.pathname.startsWith('/npm/pdfjs-dist@4.10.38/build/'),
+              url.pathname.startsWith('/npm/pdfjs-dist@6.5.438/build/'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'plotter-studio-pdfjs-4-10-38',
