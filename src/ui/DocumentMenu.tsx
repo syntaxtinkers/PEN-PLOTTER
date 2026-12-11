@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, FilePlus, Copy, Trash2, Upload, Download, FileText, FolderOpen, Pencil, Printer, Save, Share2 } from 'lucide-react'
 import { importContentFile } from '../canvas/importImage'
+import { insertStarterTemplate } from '../canvas/templates'
 import { useExportDialog } from '../store/exportDialog'
 import { useShareDialog } from '../store/shareDialog'
 import { shareAvailable } from '../share/config'
@@ -163,6 +164,12 @@ export function DocumentMenu() {
       <MenuItem onClick={() => printDocument()}>
         <Printer size={15} /> Print…
       </MenuItem>
+      <MenuSeparator />
+      <MenuLabel>Starter templates</MenuLabel>
+      <MenuItem onClick={() => insertStarterTemplate('calibration')}>Pen calibration sheet</MenuItem>
+      <MenuItem onClick={() => insertStarterTemplate('registration')}>Registration &amp; alignment frame</MenuItem>
+      <MenuItem onClick={() => insertStarterTemplate('engineering')}>Engineering grid</MenuItem>
+      <MenuItem onClick={() => insertStarterTemplate('drawing-sheet')}>Technical drawing sheet</MenuItem>
       {recent.length > 0 && (
         <>
           <MenuSeparator />
