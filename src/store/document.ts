@@ -314,6 +314,8 @@ interface DocStore {
   duplicateElement: (id: string) => void
   /** Duplicate every selected element (offset slightly) and select the copies. */
   duplicateSelected: () => void
+  /** Duplicate selected layers without offset so image treatments stay perfectly registered. */
+  duplicateSelectedInPlace: () => void
   /** Replace selection with `id` (or clear with null); `additive` toggles `id` in/out. */
   select: (id: string | null, additive?: boolean) => void
   selectMany: (ids: string[]) => void
@@ -527,6 +529,13 @@ export const useDoc = create<DocStore>((set, get) => ({
   duplicateSelected: () =>
     set((state) => {
       const { copies, newRootIds } = cloneSubtrees(state.selectedIds, state.elements)
+      if (!copies.length) return {}
+      return { elements: [...state.elements, ...copies], selectedIds: newRootIds }
+    }),
+
+  duplicateSelectedInPlace: () =>
+    set((state) => {
+      const { copies, newRootIds } = cloneSubtrees(state.selectedIds, state.elements, 0, 0)
       if (!copies.length) return {}
       return { elements: [...state.elements, ...copies], selectedIds: newRootIds }
     }),
