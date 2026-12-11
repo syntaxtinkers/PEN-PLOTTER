@@ -23,6 +23,7 @@ export function PrintPanel({ open, onClose }: { open: boolean; onClose: () => vo
   const [generating, setGenerating] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
     if (!open) return
@@ -52,7 +53,7 @@ export function PrintPanel({ open, onClose }: { open: boolean; onClose: () => vo
       if (!cancelled) setGenerating(false)
     })
     return () => { cancelled = true }
-  }, [open, elements, profile, fiducial])
+  }, [open, elements, profile, fiducial, refreshKey])
 
   if (!open) return null
   const start = () => {
@@ -93,18 +94,17 @@ export function PrintPanel({ open, onClose }: { open: boolean; onClose: () => vo
         <div className="flex items-center gap-2 text-xs">
           <span className={connected ? 'h-2 w-2 rounded-full bg-green-500' : 'h-2 w-2 rounded-full bg-muted'} />
           {connecting ? 'Connecting…' : connected ? 'Plotter connected' : 'Plotter not connected'}
+          {!connected && (profile.kind === 'grbl' || profile.kind === 'axidraw') && (
+            <Button variant="ghost" disabled={connecting} onClick={() => void useSerial.getState().connect(profile.kind === 'grbl' ? 'grbl' : 'axidraw', profile.kind === 'grbl' ? profile.baudRate : undefined)}>
+              Connect
+            </Button>
+          )}
         </div>
       </div>
       <div className="mb-2 flex items-center justify-between gap-2">
         <div className="text-xs font-semibold uppercase tracking-wide text-muted">Generated G-code</div>
         <div className="flex gap-1">
-          <Button variant="ghost" disabled={generating} onClick={() => {
-            setCode('')
-            setError(null)
-            // The document/profile dependency change is not required to refresh; bump by re-opening.
-            onClose()
-            window.setTimeout(() => toast.info('Reopen Print to regenerate the latest job.'), 0)
-          }}><RefreshCw size={14} /> Refresh</Button>
+          <Button variant="ghost" disabled={generating} onClick={() => setRefreshKey((value) => value + 1)}><RefreshCw size={14} /> Refresh</Button>
           <Button variant="ghost" disabled={!code} onClick={() => void copy()}>{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : 'Copy'}</Button>
           <Button variant="ghost" disabled={!code} onClick={download}><Download size={14} /> Save G-code</Button>
         </div>
