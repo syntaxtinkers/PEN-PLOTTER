@@ -30,8 +30,8 @@ function makeTemplateSvg(id: StarterTemplateId, width: number, height: number): 
     for (let i = 0; i < 5; i++) line(22, 35 + i * 8, Math.min(width - 25, 105), 35 + i * 8)
     for (let i = 0; i < 4; i++) add(`M${Math.min(width - 55, 145 + i * 12)} ${48} a${5 + i * 2} ${5 + i * 2} 0 1 0 ${(10 + i * 4)} 0 a${5 + i * 2} ${5 + i * 2} 0 1 0 -${(10 + i * 4)} 0`)
     let wave = ''
-    const wx = Math.min(width - 25, 220)
-    const ww = Math.max(30, right - wx - 5)
+    const wx = Math.min(220, right - 35)
+    const ww = Math.max(10, right - wx - 5)
     for (let i = 0; i <= 40; i++) {
       const x = wx + ww * i / 40
       const y = height * 0.38 + Math.sin(i / 40 * Math.PI * 4) * 8
@@ -57,10 +57,10 @@ function makeTemplateSvg(id: StarterTemplateId, width: number, height: number): 
     for (let y = height / 2 - 40; y <= height / 2 + 40; y += 10) line(m, y, m + 3, y)
   } else if (id === 'engineering') {
     rect(m, m, width - 2 * m, height - 2 * m)
-    for (let x = m + 5; x < right; x += 5) line(x, m, x, bottom)
-    for (let y = m + 5; y < bottom; y += 5) line(m, y, right, y)
-    for (let x = m; x <= right; x += 20) line(x, m, x, bottom)
-    for (let y = m; y <= bottom; y += 20) line(m, y, right, y)
+    for (let x = m + 5; x < right; x += 5) if ((x - m) % 20 !== 0) line(x, m, x, bottom)
+    for (let y = m + 5; y < bottom; y += 5) if ((y - m) % 20 !== 0) line(m, y, right, y)
+    for (let x = m + 20; x < right; x += 20) line(x, m, x, bottom)
+    for (let y = m + 20; y < bottom; y += 20) line(m, y, right, y)
   } else {
     // A clean drawing-sheet border and an empty title/revision block, all geometry not typography.
     rect(m, m, width - 2 * m, height - 2 * m)
