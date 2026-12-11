@@ -8,7 +8,7 @@ virtual machine bed. Preview the optimized toolpath, export G-code, or drive sup
 GRBL plotters live over USB. Artwork and machine jobs are processed in the browser; PDF files are
 not uploaded.
 
-**Plotter Studio** is an installable progressive web app. The editor and its core tools are available offline after installation; the first PDF import downloads the version-pinned PDF.js runtime.
+**[Open Plotter Studio](https://plotter-studio-syntaxtinkers-9440.vercel.app/)** — the live browser app. It is an installable progressive web app. The editor and its core tools are available offline after installation; the first PDF import downloads the version-pinned PDF.js runtime.
 [Machine profiles](docs/machines.md) cover Prusa printers with a pen attachment (or any G-code
 machine), AxiDraw-style EBB plotters, and GRBL machines, with presets for popular models.
 
@@ -99,8 +99,9 @@ share UI at all. For local development, `docker compose -f share-api/dev/compose
 runs a Garage-backed share service that `npm run dev` targets automatically (via
 `.env.development`).
 
-CI runs on every push to `main`; publishing to GitHub Pages at kurvengefahr.org is a manual
-workflow run.
+The Vercel project automatically deploys the `main` branch at the Plotter Studio URL above. The
+inherited GitHub Pages workflow remains manual; this fork no longer carries the upstream custom
+domain configuration.
 
 ## Contributing and license
 
