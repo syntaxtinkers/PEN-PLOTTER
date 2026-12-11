@@ -87,7 +87,7 @@ export function DocumentMenu() {
 
   const onExport = async () => {
     const container = await exportActiveDocument()
-    downloadBlob(`${safeFilename(useDocuments.getState().activeName, 'kurvengefahr')}.kgz`, container)
+    downloadBlob(`${safeFilename(useDocuments.getState().activeName, 'plotter-studio')}.kgz`, container)
   }
 
   const onImport = async () => {
