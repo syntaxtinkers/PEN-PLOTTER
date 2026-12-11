@@ -22,26 +22,35 @@ const isStl = (f: File) => f.type === 'model/stl' || /\.stl$/i.test(f.name)
 /** Route a picked content file to the right importer: SVG → the SVG import dialog, anything else →
  *  a raster image element. (So dropping an SVG on the image button silently does the right thing.) */
 export async function importFile(file: File): Promise<void> {
-  if (isPdf(file)) {
-    const bytes = new Uint8Array(await file.arrayBuffer())
-    usePdfImport.getState().open({ bytes, name: file.name })
-    return
+  try {
+    if (isPdf(file)) {
+      const bytes = new Uint8Array(await file.arrayBuffer())
+      usePdfImport.getState().open({ bytes, name: file.name })
+      return
+    }
+    if (isSvg(file)) {
+      const bytes = new Uint8Array(await file.arrayBuffer())
+      useSvgImport.getState().open({ bytes, name: file.name })
+      return
+    }
+    if (isDxf(file)) {
+      const bytes = new Uint8Array(await file.arrayBuffer())
+      useDxfImport.getState().open({ bytes, name: file.name })
+      return
+    }
+    if (isStl(file)) {
+      await addModelElement(file)
+      return
+    }
+    if (file.type.startsWith('image/')) {
+      await addImageElement(file)
+      return
+    }
+    toast.error('Unsupported file. Choose an image, PDF, SVG, DXF, or STL.')
+  } catch (cause) {
+    console.error('[Plotter Studio] import failed', cause)
+    toast.error(cause instanceof Error ? `Could not open ${file.name}: ${cause.message}` : `Could not open ${file.name}.`)
   }
-  if (isSvg(file)) {
-    const bytes = new Uint8Array(await file.arrayBuffer())
-    useSvgImport.getState().open({ bytes, name: file.name })
-    return
-  }
-  if (isDxf(file)) {
-    const bytes = new Uint8Array(await file.arrayBuffer())
-    useDxfImport.getState().open({ bytes, name: file.name })
-    return
-  }
-  if (isStl(file)) {
-    await addModelElement(file)
-    return
-  }
-  await addImageElement(file)
 }
 
 /** Menu "Import…": pick any supported content file (vector, raster, or 3D model) and route it. */
