@@ -1,5 +1,5 @@
 // Per-type inspectors for the content elements: handwriting / text / generative / raster / logo.
-import { Code, Dices, Hammer } from 'lucide-react'
+import { Code, Copy, Dices, Hammer } from 'lucide-react'
 import { useDoc } from '../../store/document'
 import { useUI } from '../../store/ui'
 import { useLogoTools } from '../../store/logoTools'
@@ -302,6 +302,7 @@ const METHOD_LABELS: Record<RasterMethod, string> = {
 
 export function RasterInspector({ id, params }: { id: string; params: RasterParams }) {
   const setParams = useDoc((s) => s.setParams)
+  const duplicateSelectedInPlace = useDoc((s) => s.duplicateSelectedInPlace)
   // Every edit re-traces live (debounced, off-thread), so there's no manual Regenerate — just patch.
   const up = (patch: Partial<RasterParams>) => setParams(id, { ...params, ...patch })
   const m = params.method
@@ -310,7 +311,10 @@ export function RasterInspector({ id, params }: { id: string; params: RasterPara
 
   return (
     <>
-      <SectionTitle>Image</SectionTitle>
+      <SectionTitle>Image layer</SectionTitle>
+      <Button className="mb-3 w-full" title="Create a perfectly aligned copy with independent tracing settings" onClick={() => duplicateSelectedInPlace()}>
+        <Copy size={15} /> Duplicate aligned layer
+      </Button>
       <GenerationNote id={id} />
       {!params.imageId && (
         <Banner variant="warn">⚠ Image data missing — re-import this image.</Banner>
