@@ -15,8 +15,8 @@ export default defineConfig({
       // Generate the full favicon / app-icon set from one source SVG and inject the head links.
       pwaAssets: { image: 'public/logo.svg' },
       manifest: {
-        name: 'Kurvengefahr',
-        short_name: 'Kurvengefahr',
+        name: 'Plotter Studio',
+        short_name: 'Plotter Studio',
         description:
           'Browser CAM for pen plotters — handwriting, text, shapes, generative art, SVG/DXF/STL import; preview the exact toolpath and plot as G-code or live over USB.',
         theme_color: '#ffffff',
@@ -37,6 +37,19 @@ export default defineConfig({
               cacheName: 'kg-model',
               cacheableResponse: { statuses: [0, 200] },
               expiration: { maxEntries: 4, maxAgeSeconds: 60 * 60 * 24 * 90 },
+            },
+          },
+          {
+            // PDF.js is fetched only when the user first imports a PDF; cache the pinned runtime
+            // and worker so subsequent page imports can work without a second network fetch.
+            urlPattern: ({ url }) =>
+              url.origin === 'https://cdn.jsdelivr.net' &&
+              url.pathname.startsWith('/npm/pdfjs-dist@4.10.38/build/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'plotter-studio-pdfjs-4-10-38',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 4, maxAgeSeconds: 60 * 60 * 24 * 365 },
             },
           },
         ],
