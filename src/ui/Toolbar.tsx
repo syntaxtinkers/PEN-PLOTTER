@@ -36,6 +36,7 @@ import { SerialPlotCluster } from './PlotHUD'
 import { Button, IconButton, Menu, MenuItem, MenuSeparator } from './primitives'
 import { MOD_KEY } from './shortcuts'
 import { DocumentMenu } from './DocumentMenu'
+import { PrintPanel } from './PrintPanel'
 import { useCommandPalette } from '../store/commandPalette'
 import { useViewport } from '../store/viewport'
 
@@ -93,6 +94,7 @@ export function Toolbar() {
   const [busy, setBusy] = useState(false)
   const [plotting, setPlotting] = useState(false)
   const [preparing, setPreparing] = useState(false)
+  const [printOpen, setPrintOpen] = useState(false)
 
   // The bound printer may have vanished from the extension since the profile was saved; gate the
   // Plot button on the live granted list (probed once here — the toolbar is always mounted).
@@ -235,6 +237,12 @@ export function Toolbar() {
 
       {/* Output */}
       {!sessionActive && (
+        <Button onClick={() => setPrintOpen(true)} aria-label="Open print workspace" title="Prepare G-code and print">
+          <Printer size={15} />
+          <span className="hidden sm:inline">Print</span>
+        </Button>
+      )}
+      {!sessionActive && (
         <Button
           onClick={togglePreview}
           disabled={preparing}
@@ -317,6 +325,7 @@ export function Toolbar() {
           <span className="ml-auto pl-4 text-2xs text-faint">?</span>
         </MenuItem>
       </Menu>
+      <PrintPanel open={printOpen} onClose={() => setPrintOpen(false)} />
     </header>
   )
 }
