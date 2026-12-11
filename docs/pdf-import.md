@@ -13,4 +13,4 @@ Plotter Studio imports PDF pages as raster source images. Page rendering is perf
 
 PDF pages are rendered to PNG at a target of 8 pixels/mm (about 203 dpi), capped at 4 megapixels and a 4096-pixel longest edge to keep browser memory use predictable. Rendering is raster, not vector extraction: text, fills and line art become pixels before tracing. For clean vector geometry, use SVG or DXF import where available.
 
-The PDF.js module is loaded from the version-pinned jsDelivr package pdfjs-dist@4.10.38 when PDF import is first used. An internet connection is required the first time this feature is used in a browser profile. The PDF bytes are only passed to that local browser runtime.
+The PDF.js module is loaded from the version-pinned jsDelivr package pdfjs-dist@6.5.438 when PDF import is first used. An internet connection is required the first time this feature is used in a browser profile. The PDF bytes are only passed to that local browser runtime.
