@@ -115,6 +115,23 @@ export const GRBL_PLOTTER: GrblProfile = {
   units: 'mm',
 }
 
+/** EasyDraw V3 MakerQ A3 — the user's servo commands and 350 × 230 mm bed. */
+export const EASYDRAW_V3_A3: GrblProfile = {
+  id: 'easydraw-v3-a3',
+  name: 'EasyDraw V3 MakerQ · A3',
+  kind: 'grbl',
+  bed: { width: 350, height: 230 },
+  origin: 'bottom-left',
+  baudRate: 115200,
+  feeds: { travel: 1800, draw: 1800 },
+  pen: { mode: 'servo', upS: 75, downS: 0, raiseMs: 500, lowerMs: 500 },
+  homing: false,
+  pens: DEFAULT_PENS,
+  preamble: 'G21\\nG90',
+  postamble: 'M3 S75\\nG4 P0.5',
+  pause: 'M0 ; {message}',
+}
+
 /** A GRBL-family variant: same servo/feed defaults, different work area. */
 const grblVariant = (id: string, name: string, width: number, height: number): GrblProfile => ({
   ...structuredClone(GRBL_PLOTTER),
@@ -145,6 +162,7 @@ export const PROFILE_PRESETS: MachineProfile[] = [
   IDRAW_A4,
   IDRAW_H_A3,
   GRBL_PLOTTER,
+  EASYDRAW_V3_A3,
   ELEKSDRAW,
   FOURXIDRAW,
 ]
