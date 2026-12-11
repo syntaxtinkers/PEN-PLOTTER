@@ -6,7 +6,7 @@
 // events, with an echo guard (don't re-save what we just received) and a focus guard (don't yank a
 // textarea out from under an active edit).
 import { create } from 'zustand'
-import { PRUSA_MK4 } from './profiles'
+import { EASYDRAW_V3_A3 } from './profiles'
 import { useDoc, cloneSubtrees } from './document'
 import { usePreview } from './preview'
 import {
@@ -27,7 +27,7 @@ const emptySnapshot = (): DocSnapshot => ({
   elements: [],
   // New documents inherit the last-edited machine profile (sticky across docs), falling back to the
   // preset on first run.
-  profile: storage.readDefaultProfile() ?? structuredClone(PRUSA_MK4),
+  profile: storage.readDefaultProfile() ?? structuredClone(EASYDRAW_V3_A3),
   selectedIds: [],
   fiducial: null,
 })
