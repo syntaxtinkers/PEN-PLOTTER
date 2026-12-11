@@ -8,7 +8,7 @@ import { useUI } from '../store/ui'
 import { Modal } from './primitives'
 import { SHORTCUT_GROUPS } from './shortcuts'
 
-export const REPO_URL = 'https://github.com/tibordp/kurvengefahr'
+export const REPO_URL = 'https://github.com/syntaxtinkers/PEN-PLOTTER'
 const DOCS_URL = `${REPO_URL}/tree/main/docs`
 
 /** A keycap-styled chip for a single key in the shortcuts table. */
@@ -53,12 +53,10 @@ export function HelpDialog({ shortcuts = true }: { shortcuts?: boolean }) {
   if (!open) return null
 
   return (
-    <Modal title="About Kurvengefahr" onClose={() => setHelpOpen(false)}>
-      <p className="-mt-1 mb-3 text-sm italic text-accent-text">“Achtung, die Kurve!”</p>
+    <Modal title="About Plotter Studio" onClose={() => setHelpOpen(false)}>
+      <p className="-mt-1 mb-3 text-sm italic text-accent-text">Design. Preview. Plot.</p>
       <p className="text-sm leading-relaxed text-text">
-        Browser CAM for a pen plotter. Turn handwriting (and vector shapes) into G-code in the
-        browser, download it, and plot. Everything runs client-side — your documents never leave
-        this device.
+        Browser-based design and CAM for pen plotters. Create or import artwork, prepare the optimized toolpath, preview the job, and export G-code or plot live over USB. Your artwork is processed locally in this browser. PDF import loads a version-pinned PDF.js runtime on first use; PDF files themselves are not uploaded.
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2">
@@ -71,6 +69,7 @@ export function HelpDialog({ shortcuts = true }: { shortcuts?: boolean }) {
           View source on GitHub
         </LinkButton>
       </div>
+      <p className="mt-3 text-xs text-muted">Fork of Kurvengefahr, retained under GPL-2.0-only. Upstream notices are preserved in the source repository.</p>
 
       {shortcuts && (
         <>
