@@ -1,6 +1,6 @@
 # Plotter Studio
 
-*"Achtung, die Kurve!"*
+*Design. Preview. Plot.*
 
 A browser-based editor and CAM workspace for pen plotters. Arrange handwriting, text, vector
 shapes, SVG/DXF drawings, PDF pages, traced images, generative patterns and STL wireframes on a
